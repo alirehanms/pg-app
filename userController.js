@@ -35,4 +35,14 @@ const getUsernames = async (req, res) => {
   }
 };
 
-module.exports = { addUser, getUsers, getUsernames };
+const getUserSummary = async (req, res) => {
+  try {
+    const result = await pool.query('SELECT get_user_summary()');
+    res.status(200).json(result.rows[0].get_user_summary);
+  } catch (err) {
+    console.error('Error fetching user summary:', err);
+    res.status(500).json({ error: 'Failed to fetch user summary' });
+  }
+};
+
+module.exports = { addUser, getUsers, getUsernames, getUserSummary };
